@@ -1,0 +1,25 @@
+[build-system]
+# Usaremos setuptools y wheel para construir el paquete
+requires = ["setuptools>=65.5.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glynnefw"
+version = "0.1.0"
+description = "Framework inicial para desarrollo de modelos de IA"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests"
+]
+
+[project.scripts]
+# Comando que el usuario podrá ejecutar en terminal
+glynnefw = "glynnefw.installer:descargar_framework"
+
+[tool.setuptools]
+# Para incluir archivos adicionales como el zip
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["glynnefw"]
